@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Área administrativa | Tania Cotta</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Área administrativa</strong>
+    <button id="sair" class="botao" type="button" hidden>Sair</button>
+  </header>
+  <main>
+    <section id="painel-login">
+      <h2>Entrar</h2>
+      <form id="form-login">
+        <div class="campo">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password"
+                 autocomplete="current-password" required>
+        </div>
+        <button class="botao" type="submit">Entrar</button>
+        <p id="retorno-login" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="painel-admin" hidden>
+      <h2>Produtos</h2>
+      <form id="form-produto">
+        <input type="hidden" id="prod-id">
+        <div class="campo"><label for="prod-nome">Nome</label>
+          <input id="prod-nome" maxlength="150" required></div>
+        <div class="campo"><label for="prod-categoria">Categoria</label>
+          <select id="prod-categoria" required></select></div>
+        <div class="campo"><label for="prod-imagem">Endereço da imagem</label>
+          <input id="prod-imagem" maxlength="500"></div>
+        <div class="campo"><label for="prod-descricao">Descrição</label>
+          <textarea id="prod-descricao" rows="3" maxlength="2000"></textarea></div>
+        <div class="campo"><label><input id="prod-ativo" type="checkbox" checked>
+          Exibir no catálogo</label></div>
+        <button class="botao" type="submit">Salvar produto</button>
+        <p id="retorno-admin" role="status" aria-live="polite"></p>
+      </form>
+      <ul id="lista-produtos"></ul>
+
+      <h2>Mensagens recebidas</h2>
+      <ul id="lista-mensagens"></ul>
+    </section>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
