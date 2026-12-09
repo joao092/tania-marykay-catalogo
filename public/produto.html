@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalhes do produto | Tania Cotta</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="/index.html">Tania Cotta</a>
+    <nav aria-label="Principal">
+      <a href="/index.html">Início</a>
+      <a class="ativo" href="/catalogo.html">Produtos</a>
+      <a href="/sobre.html">Sobre</a>
+      <a href="/contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <a class="voltar" href="/catalogo.html">← Voltar ao catálogo</a>
+
+    <div class="detalhe">
+      <div class="moldura"><img id="det-imagem" src="" alt=""></div>
+      <div>
+        <h1 id="det-nome">Produto</h1>
+        <p><span id="det-categoria" class="etiqueta"></span></p>
+        <p id="det-descricao"></p>
+        <p class="nota">Informações a confirmar com a cliente. Imagem ilustrativa.</p>
+      </div>
+    </div>
+
+    <h2>Fale com a consultora</h2>
+    <section id="formulario">
+      <form id="form-contato" class="form-contato" novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" maxlength="120" required autocomplete="name" aria-describedby="erro-nome">
+          <span id="erro-nome" class="erro"></span>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" maxlength="254" required autocomplete="email" aria-describedby="erro-email">
+          <span id="erro-email" class="erro"></span>
+        </div>
+        <div class="campo">
+          <label for="assunto">Assunto</label>
+          <input id="assunto" name="assunto" maxlength="150" required aria-describedby="erro-assunto">
+          <span id="erro-assunto" class="erro"></span>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="6" maxlength="2000" required aria-describedby="erro-mensagem"></textarea>
+          <span id="erro-mensagem" class="erro"></span>
+        </div>
+        <p class="privacidade">Coletamos só o necessário para responder (nome, e-mail, assunto e mensagem).</p>
+        <button class="botao" type="submit">Enviar mensagem</button>
+      </form>
+    </section>
+
+    <section id="confirmacao" hidden>
+      <div class="confirmacao" role="status">
+        <strong>Mensagem enviada.</strong> A consultora retornará pelo canal informado.
+      </div>
+      <button class="botao-contorno" id="outra-mensagem" type="button">Enviar outra mensagem</button>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Protótipo acadêmico – Projeto Integrador VII (UNISAL). Produtos, textos e imagens são ilustrativos e dependem de confirmação da cliente. Sem preços, venda on-line ou estoque nesta etapa. <a href="/admin.html">Acesso restrito</a></p>
+  </footer>
+  <script src="/js/produto.js"></script>
+</body>
+</html>

@@ -8,51 +8,98 @@
   <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
   <header class="topo">
-    <strong>Área administrativa</strong>
-    <button id="sair" class="botao" type="button" hidden>Sair</button>
+    <a class="marca" href="/index.html">Tania Cotta</a>
+    <nav aria-label="Principal">
+      <a href="/index.html">Início</a>
+      <a href="/catalogo.html">Produtos</a>
+      <a href="/sobre.html">Sobre</a>
+      <a href="/contato.html">Contato</a>
+    </nav>
   </header>
-  <main>
+
+  <main id="conteudo">
+    <h1 class="admin-titulo">Área administrativa</h1>
+    <p class="subtitulo">Acesso restrito ao responsável autorizado.</p>
+
     <section id="painel-login">
-      <h2>Entrar</h2>
-      <form id="form-login">
-        <div class="campo">
-          <label for="login-email">E-mail</label>
-          <input id="login-email" type="email" autocomplete="username" required>
-        </div>
-        <div class="campo">
-          <label for="login-senha">Senha</label>
-          <input id="login-senha" type="password"
-                 autocomplete="current-password" required>
-        </div>
+      <form id="form-login" class="form-admin">
+        <div class="campo"><label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required></div>
+        <div class="campo"><label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" autocomplete="current-password" required></div>
         <button class="botao" type="submit">Entrar</button>
-        <p id="retorno-login" role="alert"></p>
+        <p id="retorno-login" class="erro" role="alert"></p>
       </form>
     </section>
 
     <section id="painel-admin" hidden>
-      <h2>Produtos</h2>
-      <form id="form-produto">
-        <input type="hidden" id="prod-id">
-        <div class="campo"><label for="prod-nome">Nome</label>
-          <input id="prod-nome" maxlength="150" required></div>
-        <div class="campo"><label for="prod-categoria">Categoria</label>
-          <select id="prod-categoria" required></select></div>
-        <div class="campo"><label for="prod-imagem">Endereço da imagem</label>
-          <input id="prod-imagem" maxlength="500"></div>
-        <div class="campo"><label for="prod-descricao">Descrição</label>
-          <textarea id="prod-descricao" rows="3" maxlength="2000"></textarea></div>
-        <div class="campo"><label><input id="prod-ativo" type="checkbox" checked>
-          Exibir no catálogo</label></div>
-        <button class="botao" type="submit">Salvar produto</button>
-        <p id="retorno-admin" role="status" aria-live="polite"></p>
-      </form>
-      <ul id="lista-produtos"></ul>
+      <div class="paineis">
+        <button class="painel" id="aba-gerenciar" type="button">Gerenciar categorias e produtos</button>
+        <button class="painel" id="aba-mensagens" type="button">Consultar mensagens recebidas</button>
+      </div>
+      <button class="botao-contorno" id="sair" type="button">Sair</button>
 
-      <h2>Mensagens recebidas</h2>
-      <ul id="lista-mensagens"></ul>
+      <div id="area-gerenciar">
+        <h2>Produtos</h2>
+        <button class="botao" id="novo-produto" type="button">Novo produto</button>
+        <form id="form-produto" class="form-admin" hidden>
+          <h3 id="titulo-produto">Novo produto</h3>
+          <input type="hidden" id="prod-id">
+          <div class="campo"><label for="prod-nome">Nome</label>
+            <input id="prod-nome" maxlength="150" required></div>
+          <div class="campo"><label for="prod-categoria">Categoria</label>
+            <select id="prod-categoria" required></select></div>
+          <div class="campo"><label for="prod-descricao">Descrição</label>
+            <textarea id="prod-descricao" rows="3" maxlength="2000"></textarea></div>
+          <div class="campo"><label for="prod-imagem">Endereço da imagem (opcional)</label>
+            <input id="prod-imagem" maxlength="500" placeholder="https://..."></div>
+          <div class="campo"><label><input id="prod-ativo" type="checkbox" checked> Publicado no catálogo</label></div>
+          <div class="botoes">
+            <button class="botao" type="submit">Salvar produto</button>
+            <button class="botao-contorno" id="cancelar-produto" type="button">Cancelar</button>
+          </div>
+          <p id="retorno-admin" class="erro" role="status" aria-live="polite"></p>
+        </form>
+        <table class="tabela">
+          <thead><tr><th>Produto</th><th>Categoria</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody id="lista-produtos"></tbody>
+        </table>
+        <p class="nota">Produtos são inativados, nunca excluídos, para manter a consistência dos dados.</p>
+
+        <h2>Categorias</h2>
+        <button class="botao" id="nova-categoria" type="button">Nova categoria</button>
+        <form id="form-categoria" class="form-admin" hidden>
+          <h3 id="titulo-categoria">Nova categoria</h3>
+          <input type="hidden" id="cat-id">
+          <div class="campo"><label for="cat-nome">Nome</label>
+            <input id="cat-nome" maxlength="80" required></div>
+          <div class="campo"><label for="cat-descricao">Descrição</label>
+            <textarea id="cat-descricao" rows="2" maxlength="500"></textarea></div>
+          <div class="campo"><label><input id="cat-ativa" type="checkbox" checked> Ativa</label></div>
+          <div class="botoes">
+            <button class="botao" type="submit">Salvar categoria</button>
+            <button class="botao-contorno" id="cancelar-categoria" type="button">Cancelar</button>
+          </div>
+          <p id="retorno-categoria" class="erro" role="status" aria-live="polite"></p>
+        </form>
+        <table class="tabela">
+          <thead><tr><th>Categoria</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody id="lista-categorias"></tbody>
+        </table>
+      </div>
+
+      <div id="area-mensagens" hidden>
+        <h2>Mensagens recebidas</h2>
+        <div id="lista-mensagens"></div>
+      </div>
     </section>
   </main>
+
+  <footer class="rodape">
+    <p>Protótipo acadêmico – Projeto Integrador VII (UNISAL). Produtos, textos e imagens são ilustrativos e dependem de confirmação da cliente. Sem preços, venda on-line ou estoque nesta etapa. <a href="/admin.html">Acesso restrito</a></p>
+  </footer>
   <script src="/js/admin.js"></script>
 </body>
 </html>

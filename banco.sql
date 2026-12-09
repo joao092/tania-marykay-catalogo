@@ -59,3 +59,47 @@ INSERT INTO categorias (nome) VALUES
     ('Fragrâncias'),
     ('Maquiagem')
 ON CONFLICT (nome) DO NOTHING;
+
+-- Produtos ilustrativos selecionados a partir das imagens do documento Word.
+-- INSERT ... WHERE NOT EXISTS mantém o script idempotente (não duplica em rebuilds).
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 1, 'Demaquilante para a área dos olhos Mary Kay',
+       'Demaquilante oil-free para a área dos olhos.',
+       '/imagens/demaquilante.png', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Demaquilante para a área dos olhos Mary Kay');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 4, 'Pó compacto facial Mary Kay',
+       'Pó compacto facial com três tons.',
+       '/imagens/po-compacto.png', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Pó compacto facial Mary Kay');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 4, 'Corretivo para a região dos olhos Mary Kay',
+       'Corretivo iluminador para a região dos olhos.',
+       '/imagens/corretivo.png', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Corretivo para a região dos olhos Mary Kay');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 4, 'Blush líquido AT PLAY',
+       'Blush líquido AT PLAY para as maçãs do rosto.',
+       '/imagens/blush-at-play.jpeg', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Blush líquido AT PLAY');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 1, 'Clearproof',
+       'Linha Clearproof de cuidados e limpeza da pele.',
+       '/imagens/clearproof.jpeg', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Clearproof');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 2, 'Gel de banho Lavender & Coconut',
+       'Gel de banho hidratante Lavender & Coconut.',
+       '/imagens/corpo.jpeg', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'Gel de banho Lavender & Coconut');
+
+INSERT INTO produtos (id_categoria, nome, descricao, imagem_url, ativo)
+SELECT 3, 'AT PLAY pink',
+       'Fragrância feminina AT PLAY pink.',
+       '/imagens/fragrancias.jpeg', TRUE
+WHERE NOT EXISTS (SELECT 1 FROM produtos WHERE nome = 'AT PLAY pink');

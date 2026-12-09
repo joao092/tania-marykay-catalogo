@@ -59,10 +59,15 @@ Website institucional e catálogo de produtos desenvolvido para o **Projeto Inte
 │       ├── auth.js           # Login, logout e sessão
 │       └── admin.js          # Categorias, produtos e mensagens (autenticado)
 ├── public/
-│   ├── index.html            # Página pública (início, catálogo, detalhes, contato)
+│   ├── index.html            # Página inicial (apresentação e categorias)
+│   ├── catalogo.html         # Catálogo com busca e filtro por categoria
+│   ├── produto.html          # Detalhes do produto + formulário de contato
+│   ├── sobre.html            # Sobre a consultora
+│   ├── contato.html          # Formulário de contato e confirmação
 │   ├── admin.html            # Login e painel administrativo
 │   ├── css/estilo.css        # Estilos responsivos e acessíveis
-│   └── js/{app.js,admin.js}  # Lógica das interfaces
+│   ├── js/{home,catalogo,produto,contato,admin}.js
+│   └── imagens/              # Fotos dos produtos extraídas do Word
 ├── docs/                     # ARQUITETURA.md e imagens extraídas do Word
 ├── .env.example
 ├── .gitignore
@@ -133,6 +138,7 @@ npm run criar-admin -- "Tania Cotta" email@exemplo.com "SenhaForte123"
 | Método | Rota | Auth | Descrição |
 |---|---|:---:|---|
 | GET | `/api/categorias` | não | Categorias ativas |
+| GET | `/api/produtos` | não | Todos os produtos ativos (busca/filtro do catálogo) |
 | GET | `/api/categorias/:id/produtos` | não | Produtos ativos da categoria |
 | GET | `/api/produtos/:id` | não | Detalhe do produto ativo |
 | POST | `/api/contato` | não | Registrar mensagem |

@@ -25,6 +25,18 @@ router.get('/categorias/:id/produtos', async (req, res) => {
   res.json(r.rows);
 });
 
+// Lista todos os produtos ativos (catálogo com filtro "Todas" e busca)
+router.get('/produtos', async (req, res) => {
+  const r = await db.query(
+    `SELECT p.id_produto, p.id_categoria, p.nome, p.descricao, p.imagem_url,
+            c.nome AS categoria
+       FROM produtos p
+       JOIN categorias c ON c.id_categoria = p.id_categoria
+      WHERE p.ativo = TRUE AND c.ativa = TRUE
+      ORDER BY p.nome`);
+  res.json(r.rows);
+});
+
 // RF04 - detalhes de um produto ativo
 router.get('/produtos/:id', async (req, res) => {
   const id = lerId(req.params.id);
