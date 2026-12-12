@@ -1,4 +1,3 @@
-const $ = (s) => document.querySelector(s);
 const CORES = ['rosa', 'salmao', 'rosa', 'salmao'];
 
 async function carregar() {

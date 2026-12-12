@@ -1,13 +1,3 @@
-const $ = (s) => document.querySelector(s);
-const CAMPOS = ['nome', 'email', 'assunto', 'mensagem'];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ERROS = {
-  nome: 'Informe o seu nome.',
-  email: 'Informe um e-mail válido, como nome@exemplo.com.',
-  assunto: 'Informe o assunto.',
-  mensagem: 'Escreva sua mensagem.',
-};
-
 async function carregarProduto() {
   const id = new URLSearchParams(location.search).get('id');
   if (!id) return;
@@ -26,26 +16,6 @@ async function carregarProduto() {
   } catch (e) {
     $('#det-nome').textContent = 'Produto não encontrado';
   }
-}
-
-function mostrarErro(campo, mensagem) {
-  $('#erro-' + campo).textContent = mensagem || '';
-  if (mensagem) $('#' + campo).setAttribute('aria-invalid', 'true');
-  else $('#' + campo).removeAttribute('aria-invalid');
-}
-
-function validar() {
-  let primeiro = null;
-  CAMPOS.forEach((c) => {
-    const valor = $('#' + c).value.trim();
-    let erro = '';
-    if (!valor) erro = ERROS[c];
-    else if (c === 'email' && !EMAIL_RE.test(valor)) erro = ERROS.email;
-    mostrarErro(c, erro);
-    if (erro && !primeiro) primeiro = c;
-  });
-  if (primeiro) $('#' + primeiro).focus();
-  return !primeiro;
 }
 
 $('#form-contato').addEventListener('submit', async (e) => {

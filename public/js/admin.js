@@ -1,4 +1,3 @@
-const $ = (s) => document.querySelector(s);
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 async function api(url, opcoes) {
