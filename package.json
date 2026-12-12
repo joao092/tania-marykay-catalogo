@@ -5,7 +5,6 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "db:init": "node scripts/init-db.js",
     "criar-admin": "node scripts/criar-admin.js"
   },
   "engines": { "node": ">=18" },

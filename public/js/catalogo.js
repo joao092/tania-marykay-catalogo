@@ -2,13 +2,17 @@ const CORES = ['rosa', 'salmao', 'rosa', 'salmao'];
 
 async function carregar() {
   try {
-    const [produtosResp, catResp] = await Promise.all([
-      fetch('/api/produtos', { cache: 'no-store' }),
-      fetch('/api/categorias', { cache: 'no-store' }),
-    ]);
-    if (!produtosResp.ok || !catResp.ok) throw new Error('falha');
-    const produtos = await produtosResp.json();
+    const catResp = await fetch('/api/categorias', { cache: 'no-store' });
+    if (!catResp.ok) throw new Error('falha');
     const categorias = await catResp.json();
+    // Reúne os produtos ativos de cada categoria (rotas públicas do Word).
+    const listas = await Promise.all(categorias.map(async (c) => {
+      const r = await fetch(`/api/categorias/${c.id_categoria}/produtos`, { cache: 'no-store' });
+      if (!r.ok) throw new Error('falha');
+      const lista = await r.json();
+      return lista.map((p) => ({ ...p, id_categoria: c.id_categoria, categoria: c.nome }));
+    }));
+    const produtos = listas.flat();
     const filtro = $('#filtro');
     categorias.forEach((c) => filtro.append(new Option(c.nome, c.id_categoria)));
 
